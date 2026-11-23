@@ -142,6 +142,28 @@
                     <td><a href="<%= ResolveUrl("~/kyleTryIt.aspx#top10") %>">TryIt</a></td>
                 </tr>
                 <tr>
+                    <td>Kyle Kim</td>
+                    <td>AccountStore (class) with Member.xml and Staff.xml</td>
+                    <td class>
+                        <p>Stores member and staff accounts in XML files and checks a login against them.</p>
+                        <p>Inputs: username and password.</p>
+                        <p>Output: the role (Member or Staff), or nothing if the login is wrong.</p>
+                    </td>
+                    <td>AccountStore.Validate, Enroll and ChangePassword using System.Xml.Linq and HashLib. Passwords are stored as hashes. Used on enroll.aspx, and Validate will be used by the login page.</td>
+                    <td><a href="<%= ResolveUrl("~/enroll.aspx") %>">TryIt</a></td>
+                </tr>
+                <tr>
+                    <td>Kyle Kim</td>
+                    <td>enroll.aspx (self-enrollment page)</td>
+                    <td class>
+                        <p>Lets a new user sign up, and lets a member change a password.</p>
+                        <p>Inputs: username and password (sign up), username, old password and new password (change).</p>
+                        <p>Output: a message saying whether it worked.</p>
+                    </td>
+                    <td>Calls AccountStore.Enroll and AccountStore.ChangePassword, which hash the password with HashLib before saving it to Member.xml.</td>
+                    <td><a href="<%= ResolveUrl("~/enroll.aspx") %>">TryIt</a></td>
+                </tr>
+                <tr>
                     <td>Sushant Vissa</td>
                     <td>Cookie module (CookieHelper.cs class)</td>
                     <td class>

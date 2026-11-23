@@ -10,7 +10,7 @@ namespace ElectiveService
 {
     public partial class kyleTryIt : System.Web.UI.Page
     {
-        // Hash the password and copy the hash into the stored hash box so Verify can be tested right away
+        // hash PW and copy the hash into the stored hash box so Verify can be tested right away
         protected void btnHash_Click(object sender, EventArgs e)
         {
             if (txtPassword.Text == "")
@@ -23,19 +23,19 @@ namespace ElectiveService
             storedHash.Text = hash;
         }
 
-        // Check the typed password against the stored hash
+        // check the typed PW  against the stored hash
         protected void btnVerify_Click(object sender, EventArgs e)
         {
             lblMatch.Text = PasswordHasher.Verify(txtCheck.Text, storedHash.Text) ? "MATCH" : "NO MATCH";
         }
 
-        // Check the CAPTCHA answer
+        // check CAPTCHA answer
         protected void btnCheck_Click(object sender, EventArgs e)
         {
             lblCaptcha.Text = captcha1.Verify() ? "Correct" : "Incorrect";
         }
 
-        // Calls the download service on WebStrar
+        // calls download service on WebStrar
         protected void btnDownload_Click(object sender, EventArgs e)
         {
             try

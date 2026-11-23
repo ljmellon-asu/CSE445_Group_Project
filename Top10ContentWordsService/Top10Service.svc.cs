@@ -45,7 +45,7 @@ namespace Top10ContentWordsService
                 client.Headers.Add("User-Agent", "Mozilla/5.0"); // Wikipedia answers 403 without one
                 string html = client.DownloadString(target);
 
-                // take out comments, script and style blocks, then all remaining tags
+                // take out comments, script and style blocks then all remaining tags
                 string text = Regex.Replace(html, "<!--.*?-->", " ", RegexOptions.Singleline);
                 text = Regex.Replace(text, "<(script|style)\\b[^>]*>.*?</\\1>", " ", RegexOptions.Singleline | RegexOptions.IgnoreCase);
                 text = Regex.Replace(text, "<[^>]+>", " ");

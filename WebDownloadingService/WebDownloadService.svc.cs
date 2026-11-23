@@ -5,7 +5,7 @@ namespace WebDownloadingService
 {
     public class WebDownloadService : IWebDownloadService
     {
-        // Returns the text of the page at the given address, or an ERROR message.
+        // Returns the text of page at given address or an ERROR msg
         public string WebDownload(string url)
         {
             // file://, ftp:// and plain text are refused
