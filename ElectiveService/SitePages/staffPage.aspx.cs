@@ -5,13 +5,18 @@ using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
-namespace ElectiveService
+namespace ElectiveService.SitePages
 {
-    public partial class Default : System.Web.UI.Page
+    public partial class staffHome : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-                 lblCount.Text = Application["VisitorCount"].ToString();
+
+        }
+
+        protected void Button1_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("~/SitePages/Default.aspx");
         }
     }
 }

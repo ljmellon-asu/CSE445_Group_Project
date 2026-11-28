@@ -1,11 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Net.Http;
-using System.Threading.Tasks;
-using System.Web;
+﻿using HtmlAgilityPack;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
+using System.Net.Http;
+using System.Security.Policy;
+using System.ServiceModel;
+using System.Threading.Tasks;
+using System.Web;
+using System.Xml;
+using WebDownloadingService;
 
 namespace ElectiveService.Services
 {
@@ -16,6 +22,8 @@ namespace ElectiveService.Services
         public string Title { get; set; }
         public string ReleaseDate { get; set; }
         public string Runtime { get; set; }
+        public string Director { get; set; }
+        public string Description { get; set; }
         public string PosterUrl { get; set; }
         public decimal UserRating { get; set; }
 
@@ -55,12 +63,14 @@ namespace ElectiveService.Services
             if ((string)movie["Response"] != "True") {
                 throw new InvalidOperationException((string)movie["Error"]);
             }
-            
+
             var entry = new LogEntry
             {
                 Title = (string)movie["Title"],
                 ReleaseDate = (string)movie["Released"],
                 Runtime = (string)movie["Runtime"],
+                Director = GetDirector((string)movie["Title"]),
+                Description = GetDescription((string)movie["Title"]),
                 UserRating = rating,
                 PosterUrl = (string)movie["Poster"]
             };
@@ -73,7 +83,7 @@ namespace ElectiveService.Services
                 
                 string path = GetLogPath();
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
-                File.WriteAllText(path, JsonConvert.SerializeObject(log, Formatting.Indented));
+                File.WriteAllText(path, JsonConvert.SerializeObject(log, Newtonsoft.Json.Formatting.Indented));
             }
 
         }
@@ -102,10 +112,119 @@ namespace ElectiveService.Services
 
         private string GetLogPath() 
         {
-            return HttpContext.Current.Server.MapPath("~/App_Data/Movie-log.json");
+            string userId = Convert.ToString(HttpContext.Current.Application["UserId"]);
+            string folder = HttpContext.Current.Server.MapPath("~/App_Data/MovieLogs");
+            return Path.Combine(folder, "Movie-log-" + userId + ".json");
+        }
+
+        private string GetDirector(string title) {
+
+            //builds letterboxd url
+            string filmTitleHyphens = title.Trim().ToLowerInvariant().Replace(' ', '-');
+            string letterboxdURL = "https://letterboxd.com/film/" + filmTitleHyphens + "/";
+
+
+            try
+            {
+                BasicHttpBinding binding = new BasicHttpBinding();
+                binding.MaxReceivedMessageSize = 10485760;
+                binding.ReaderQuotas.MaxStringContentLength = 10485760;
+                EndpointAddress address = new EndpointAddress(ConfigurationManager.AppSettings["DownloadServiceUrl"]);
+
+                ChannelFactory<IWebDownloadService> factory = new ChannelFactory<IWebDownloadService>(binding, address);
+                IWebDownloadService client = factory.CreateChannel();
+                string HtmlString = client.WebDownload(letterboxdURL);
+                factory.Close();
+
+                if (HtmlString.StartsWith("ERROR:", StringComparison.OrdinalIgnoreCase)) {
+                    return "N/A";
+                }
+
+                var doc = new HtmlDocument();
+                doc.LoadHtml(HtmlString);
+
+                //finds the data we want in the html 
+                var label = doc.DocumentNode.SelectSingleNode("//meta[@name='twitter:label1']");
+                var director = doc.DocumentNode.SelectSingleNode("//meta[@name='twitter:data1']");
+
+                if (label == null || director == null || !string.Equals(label.GetAttributeValue("content", "").Trim(), "Directed by", StringComparison.OrdinalIgnoreCase))
+                {
+                    return "N/A";
+                }
+
+                return HtmlEntity.DeEntitize(director.GetAttributeValue("content", "")).Trim();
+
+            }
+            catch (Exception ex)
+            {
+                return "N/A";
+            }
+        }
+
+
+       private string GetDescription(string title) {
+
+            //builds letterboxd url
+            string filmTitleHyphens = title.Trim().ToLowerInvariant().Replace(' ', '-');
+            string letterboxdURL = "https://letterboxd.com/film/" + filmTitleHyphens + "/";
+
+
+            try
+            {
+                BasicHttpBinding binding = new BasicHttpBinding();
+                binding.MaxReceivedMessageSize = 10485760;
+                binding.ReaderQuotas.MaxStringContentLength = 10485760;
+                EndpointAddress address = new EndpointAddress(ConfigurationManager.AppSettings["DownloadServiceUrl"]);
+
+                ChannelFactory<IWebDownloadService> factory = new ChannelFactory<IWebDownloadService>(binding, address);
+                IWebDownloadService client = factory.CreateChannel();
+                string HtmlString = client.WebDownload(letterboxdURL);
+                factory.Close();
+
+                if (HtmlString.StartsWith("ERROR:", StringComparison.OrdinalIgnoreCase))
+                {
+                    return "N/A";
+                }
+
+                var doc = new HtmlDocument();
+                doc.LoadHtml(HtmlString);
+
+
+                //checks both spots the description might be in on letterboxd html result
+                var descriptionNode = doc.DocumentNode.SelectSingleNode("//meta[@name='description']");
+
+                if (descriptionNode == null)
+                {
+                    descriptionNode = doc.DocumentNode.SelectSingleNode(
+                        "//meta[@property='og:description']");
+                }
+
+                string description = null;
+
+                if (descriptionNode != null)
+                {
+                    description = descriptionNode.GetAttributeValue("content", "");
+                    description = HtmlEntity.DeEntitize(description).Trim();
+                    // here would be where you could call the stem and top 10 function
+                    return description;
+
+                }
+                else
+                {
+                    return "N/A";
+                }
+            }
+
+            catch (Exception ex)
+            {
+                return "N/A";
+            }
+        }
+
+            
         }
 
     }
- }
+ 
     
      
