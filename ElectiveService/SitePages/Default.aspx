@@ -59,6 +59,13 @@
                 <tr>
                     <th colspan="5">Application and Components Summary Table</th>
                 </tr>
+                
+                <tr>
+                    <td colspan="5">Deployment URL: <a href="https://webstrarportal.fulton.asu.edu/sites/website31/Page0/Default.aspx"> https://webstrarportal.fulton.asu.edu/sites/website31/Page0/Default.aspx
+        </a>
+    </td>
+</tr>
+
                 <tr>
                     <th colspan="5">Percentage of Overall Contribution : Lauren Mellon: 33% Sushant Vissa: 33% Kyle Kim: 34%</th>
                 </tr>
