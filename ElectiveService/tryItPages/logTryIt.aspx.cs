@@ -4,6 +4,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
+using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 using ElectiveService.Services;
@@ -13,7 +14,8 @@ namespace ElectiveService
 {
     public partial class WebForm1 : System.Web.UI.Page
     {
-        private static readonly HttpClient ApiClient = new HttpClient();
+        private static readonly HttpClient ApiClient = new HttpClient(
+            new HttpClientHandler { UseCookies = false });
 
         protected void Page_Load(object sender, EventArgs e)
         {
@@ -52,9 +54,13 @@ namespace ElectiveService
                         UserRating = rating
                     };
                     using (var content = new StringContent(JsonConvert.SerializeObject(request),Encoding.UTF8,"application/json"))
-                    using (var response = await ApiClient.PostAsync(GetLogApiUrl(), content))
+                    using (var apiRequest = CreateLogRequest(HttpMethod.Post))
                     {
-                        response.EnsureSuccessStatusCode();
+                        apiRequest.Content = content;
+                        using (var response = await ApiClient.SendAsync(apiRequest))
+                        {
+                            response.EnsureSuccessStatusCode();
+                        }
                     }
 
                     StatusLabel.Text = "Movie was successfully logged!";
@@ -94,7 +100,8 @@ namespace ElectiveService
             {
                 try
                 {
-                    using (var response = await ApiClient.DeleteAsync(GetLogApiUrl()))
+                    using (var request = CreateLogRequest(HttpMethod.Delete))
+                    using (var response = await ApiClient.SendAsync(request))
                     {
                         response.EnsureSuccessStatusCode();
                     }
@@ -113,12 +120,25 @@ namespace ElectiveService
 
         private async Task<List<LogEntry>> GetLogFromApi()
         {
-            using (var response = await ApiClient.GetAsync(GetLogApiUrl()))
+            using (var request = CreateLogRequest(HttpMethod.Get))
+            using (var response = await ApiClient.SendAsync(request))
             {
                 response.EnsureSuccessStatusCode();
                 var json = await response.Content.ReadAsStringAsync();
                 return JsonConvert.DeserializeObject<List<LogEntry>>(json) ?? new List<LogEntry>();
             }
+        }
+
+        // sends the login cookie along, because the log API requires a logged in user
+        private HttpRequestMessage CreateLogRequest(HttpMethod method)
+        {
+            var request = new HttpRequestMessage(method, GetLogApiUrl());
+            var cookie = Request.Cookies[FormsAuthentication.FormsCookieName];
+
+            if (cookie != null)
+                request.Headers.Add("Cookie", cookie.Name + "=" + cookie.Value);
+
+            return request;
         }
 
         private string GetLogApiUrl()

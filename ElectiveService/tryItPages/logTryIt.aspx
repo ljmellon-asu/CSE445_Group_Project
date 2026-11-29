@@ -12,7 +12,7 @@
             <div>
                 <h2> Welcome to the Movie Log Service Try it Page!</h2>
                 <p>
-                    This service will take user input about what movie they watched, and the users rating and store it in JSON format.
+                    This service will take user input about what movie they watched, and the users rating and store it in XML format.
                 </p>
             </div>
             <hr />
