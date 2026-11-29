@@ -15,7 +15,9 @@
             <hr />
             <div>
                 The function of the member page is a movie logging service.
-            </div>
+                The service calls the OMDB API to get movie information and allows the user to log their favorite movies with a customizable rating system. 
+                The Director is found using a web downloading service and the top 10 stemmed words from the description are found using a stemming service.
+                Movies are stored in a per user json file and can be viewed in a list format. The user can also clear their log if they wish to do so.
             <hr />
         </div>
 

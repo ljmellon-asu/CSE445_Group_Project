@@ -22,6 +22,14 @@ namespace ElectiveService.UserControl
 
         protected void signUpButton_Click(object sender, EventArgs e)
         {
+
+            if (!Captcha1.Verify())
+            {
+                invUserErrorLabel.Text = "Please enter the CAPTCHA shown.";
+                invUserErrorLabel.Visible = true;
+                return;
+            }
+
             bool signUpVal = AccountStore.Enroll(unameTxt.Text, pwordTxt.Text);
 
             if (signUpVal)
@@ -33,7 +41,7 @@ namespace ElectiveService.UserControl
             }
 
             else {
-
+                invUserErrorLabel.Text = "Username unavailable. Please select A different Username.";
                 invUserErrorLabel.Visible = true;
             }
         }

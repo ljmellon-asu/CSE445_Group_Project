@@ -40,6 +40,8 @@
 
             &nbsp;<asp:Label ID="denyLabel" runat="server" ForeColor="Red" Text="&lt;- You do not have aceess to the staff page." Visible="False"></asp:Label>
 
+            &nbsp;&nbsp;&nbsp;
+
             </div>
         </div>
     </form>

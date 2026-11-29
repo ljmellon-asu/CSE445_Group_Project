@@ -30,6 +30,13 @@ namespace ElectiveService.UserControl
 
         protected void loginButton_Click(object sender, EventArgs e)
         {
+            if (!Captcha1.Verify())
+            {
+                loginErrorLabel.Text = "Please enter the CAPTCHA shown.";
+                loginErrorLabel.Visible = true;
+                return;
+            }
+
             string loginAuth = AccountStore.Validate(unameTxt.Text, pwordTxt.Text);
 
             if (loginAuth != null) {
@@ -50,6 +57,7 @@ namespace ElectiveService.UserControl
             }
             else
             {
+                loginErrorLabel.Text = "Invalid Login. Please Try Again.";
                 loginErrorLabel.Visible = true;
                 unameTxt.Text = "";
                 pwordTxt.Text = "";
