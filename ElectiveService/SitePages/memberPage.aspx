@@ -3,6 +3,9 @@
 <%@ Register Src="~/UserControl/MoviePreferences.ascx" TagPrefix="uc" TagName="MoviePreferences" %>
 
 
+<%@ Register src="../UserControl/logOut.ascx" tagname="logOut" tagprefix="uc1" %>
+
+
 <!DOCTYPE html>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -14,15 +17,16 @@
         <div>
             <h3>This is the member page !
                 <asp:Button ID="defaultButton" runat="server" OnClick="defaultButton_Click" Text="Return to the Default Page" />
+            &nbsp;&nbsp;
+                <asp:Button ID="changePwordNav" runat="server" OnClick="changePwordNav_Click" Text="Change Password" />
+&nbsp;
+                <uc1:logOut ID="logOut1" runat="server" />
+&nbsp;
             </h3>
             <hr />
             <div>
-                The function of the member page is a movie logging service.
-                The service calls the OMDB API to get movie information and allows the user to log their favorite movies with a customizable rating system. 
-                The Director is found using a web downloading service and the top 10 stemmed words from the description are found using a stemming service.
-                Movies are stored in a per user json file and can be viewed in a list format. The user can also clear their log if they wish to do so. 
-                Users can also set their movie preference via a cookie and click read cookie to display their name, prefrence and date it was saved.
-            <hr />
+                The function of the member page is a movie logging service. The service calls the OMDB API to get movie information and allows the user to log their favorite movies with a customizable rating system. The Director is found using a web downloading service and the top 10 stemmed words from the description are found using a stemming service. Movies are stored in a per user in xml files and can be viewed in a list format. The user can also clear their log if they wish to do so. 
+                Users can also set their movie preference via a cookie and click read cookie to display their name, prefrence and date it was saved. <hr />
         </div>
 
             

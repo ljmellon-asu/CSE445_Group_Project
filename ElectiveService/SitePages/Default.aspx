@@ -1,5 +1,7 @@
 <%@ Page Language="C#" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="ElectiveService.Default" %>
 
+<%@ Register src="../UserControl/logOut.ascx" tagname="logOut" tagprefix="uc1" %>
+
 <!DOCTYPE html>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -24,6 +26,10 @@
             padding: 8px;
         }
 
+        .auto-style1 {
+            height: 149px;
+        }
+
     </style>
 </head>
 <body>
@@ -31,7 +37,7 @@
         <div>
             
            <h1 style="text-align: center">Welcome to Group 31&#39;s Default page !</h1>
-            <p style="text-align: center">This Application is a movie logging service, you enter the name and year the film you wish to log, and your score (not limited to just 1-5, so you have full control) and the application will store your review in a log. You can retreive this log or delete it completly. </p> 
+            <p style="text-align: center">This Application is a movie logging service, you enter the name and year the film you wish to log, and your score (not limited to just 1-5, so you have full control) and the application will store your review in a log.&nbsp; The application calls the OMDB API to get some of the movie information while other information is grabbed using a web downloader service and then processed using a stemming service.You can retreive this log or delete it completly.&nbsp; Staff members can reset the website visit counter and remover users from the service by username.</p> 
             <div class ="buttons">
                  <asp:Button ID="MemberButton" runat="server" Text="Members Page" OnClick="MemberButton_Click" />
                  <asp:Button ID="StaffButton" runat="server" Text="Staff Page" OnClick="StaffButton_Click" />
@@ -41,6 +47,8 @@
             &nbsp;<asp:Label ID="denyLabel" runat="server" ForeColor="Red" Text="&lt;- You do not have aceess to the staff page." Visible="False"></asp:Label>
 
             &nbsp;&nbsp;&nbsp;
+
+                 <uc1:logOut ID="logOut1" runat="server" />
 
             </div>
         </div>
@@ -102,6 +110,25 @@
                         This component will be used on the member and staff page, uses required field validator from the visual studio toolbox.
                     </td>
                     <td><a href="<%= ResolveUrl("~/tryItPages/loginUserControlTryIt.aspx") %>">TryIt</a></td>
+                </tr>
+                <tr>
+                    <td class="auto-style1">Lauren Mellon</td>
+                    <td class="auto-style1">Member Page</td>
+                    <td class="auto-style1">
+                        The page that users are directed to on sucessful login.</td>
+                    <td class="auto-style1">
+                        GUI design and C#/ HTML code behind GUI.
+                    </td>
+                    <td class="auto-style1">click member page button</td>
+                </tr>
+                <tr>
+                    <td class="auto-style1">Lauren Mellon</td>
+                    <td class="auto-style1">Staff Page</td>
+                    <td class="auto-style1">
+                        The page that staff members are directed to upon a successful staff login. has 2 main functions, resetting the site visit count and removing users. </td>
+                    <td class="auto-style1">
+                        GUI design and C#/ HTML code behind GUI</td>
+                    <td class="auto-style1">click staff page button</td>
                 </tr>
                 <tr>
                     <td>Kyle Kim</td>

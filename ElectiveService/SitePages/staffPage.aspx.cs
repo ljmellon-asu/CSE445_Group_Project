@@ -14,17 +14,17 @@ namespace ElectiveService.SitePages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-         
-    if (!User.Identity.IsAuthenticated || (string)Session["Role"] != "Staff")
-    {
-        Response.Redirect("~/SitePages/logInPage.aspx");
-        return;
-    }
-    // Display the visitor count
-    if (Application["VisitorCount"] != null)
-    {
-        lblCount.Text = Application["VisitorCount"].ToString();
-    }
+            //sends user back to login if they are not authorized to view the page   
+            if (!User.Identity.IsAuthenticated || (string)Session["Role"] != "Staff")
+            {
+                Response.Redirect("~/SitePages/logInPage.aspx");
+                return;
+            }
+            // Display the visitor count
+            if (Application["VisitorCount"] != null)
+            {
+                lblCount.Text = Application["VisitorCount"].ToString();
+            }
         }
 
         protected void Button1_Click(object sender, EventArgs e)
@@ -35,10 +35,9 @@ namespace ElectiveService.SitePages
         protected void clearButton_Click(object sender, EventArgs e)
         {
 
-        ;
-
             Application.Lock();
             
+            //locks the visit count file to prevent race conditions and set to 0
             try
             {
                 int newCount = 0;
@@ -52,11 +51,14 @@ namespace ElectiveService.SitePages
             {
                 Application.UnLock();
             }
+
+            //update label to show the new count
             lblCount.Text = Application["VisitorCount"].ToString();
         }
 
         protected void remUserButton_Click(object sender, EventArgs e)
         {
+            //calls account store to remove user and displays result message
             string username = remUnameTxt.Text;
             bool result = AccountStore.RemoveMember(username);
 

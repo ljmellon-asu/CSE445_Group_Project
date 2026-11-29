@@ -8,6 +8,7 @@ using System.Web.Optimization;
 using System.Web.Routing;
 using System.IO;
 using System.Xml.Linq;
+using System.Web.Security;
 
 namespace ElectiveService
 {
@@ -24,10 +25,6 @@ namespace ElectiveService
             Application["VisitorCount"] = (int)doc.Root.Element("TotalVisits");
 
 
-            Application["UserId"] = "";
-            Application["isStaff"] = "false";
-
-
             AreaRegistration.RegisterAllAreas();
             GlobalConfiguration.Configure(WebApiConfig.Register);
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
@@ -35,6 +32,8 @@ namespace ElectiveService
             BundleConfig.RegisterBundles(BundleTable.Bundles);
         }
 
+
+        
 
         protected void Application_Error(object sender, EventArgs e)
         {

@@ -3,6 +3,8 @@
 <%@ Register Src="../UserControl/Login.ascx" TagName="Login" TagPrefix="uc1" %>
 <%@ Register Src="../UserControl/SignUp.ascx" TagName="SignUp" TagPrefix="uc2" %>
 
+<%@ Register src="../UserControl/changePassword.ascx" tagname="changePassword" tagprefix="uc3" %>
+
 <!DOCTYPE html>
 
 <html xmlns="http://www.w3.org/1999/xhtml">

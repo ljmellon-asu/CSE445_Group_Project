@@ -27,7 +27,7 @@
     <tr>
         <td class="auto-style2">UserName</td>
         <td class="auto-style3">
-            <asp:TextBox ID="unameTxt" runat="server" OnTextChanged="unameTxt_TextChanged" ValidationGroup="loginVal" AutoPostBack="true" ></asp:TextBox>
+            <asp:TextBox ID="unameTxt" runat="server"  ValidationGroup="loginVal"></asp:TextBox>
             <asp:RequiredFieldValidator ID="RequiredFieldValidator1" runat="server" ControlToValidate="unameTxt" ErrorMessage="UserName is a required field." ForeColor="#FF0066" ValidationGroup="loginVal"></asp:RequiredFieldValidator>
         </td>
         <td class="auto-style3">
@@ -37,7 +37,7 @@
     <tr>
         <td class="auto-style1">Password</td>
         <td>
-            <asp:TextBox ID="pwordTxt" runat="server" ValidationGroup="loginVal" OnTextChanged="pwordTxt_TextChanged" AutoPostBack="true"></asp:TextBox>
+            <asp:TextBox ID="pwordTxt" runat="server" ValidationGroup="loginVal"></asp:TextBox>
             <asp:RequiredFieldValidator ID="RequiredFieldValidator2" runat="server" ControlToValidate="pwordTxt" ErrorMessage="Password is a required field" ForeColor="#FF0066" ValidationGroup="loginVal"></asp:RequiredFieldValidator>
             .</td>
         <td>
@@ -46,8 +46,7 @@
     </tr>
     <tr>
         <td class="auto-style4">
-        <uc2:Captcha ID="Captcha1" runat="server" ValidateRequestMode="Enabled" />
-        </td>
+            &nbsp;</td>
         <td class="auto-style5">
             <asp:Button ID="loginButton" runat="server" Text="Login" ValidationGroup="loginVal" OnClick="loginButton_Click" />
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;

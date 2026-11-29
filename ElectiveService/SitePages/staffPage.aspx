@@ -1,5 +1,7 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true" CodeBehind="staffPage.aspx.cs" Inherits="ElectiveService.SitePages.staffHome" %>
 
+<%@ Register src="../UserControl/logOut.ascx" tagname="logOut" tagprefix="uc1" %>
+
 <!DOCTYPE html>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -18,7 +20,9 @@
     <form id="form1" runat="server">
         <div>
             <H3>This is the staff page!&nbsp;&nbsp;&nbsp;&nbsp; <asp:Button ID="defaultButton" runat="server" OnClick="Button1_Click" Text="Return to the Default Page" />
-            &nbsp;&nbsp; Total Site Visits: <asp:Label ID ="lblCount" runat="server" /></H3>
+            &nbsp;&nbsp; Total Site Visits: <asp:Label ID ="lblCount" runat="server" />&nbsp;&nbsp;
+                <uc1:logOut ID="logOut1" runat="server" />
+            </H3>
             <hr />
             <div>
             </div>
@@ -26,7 +30,10 @@
                 <tr>
                     <td class="auto-style1">Clear total site visit count. This action can not be undone.</td>
                     <td class="auto-style2">&nbsp;</td>
-                    <td>Remove a user from the system. This action can not be undone.</td>
+                    <td>Remove a user from the system. This action can not be undone.<br />
+                        <br />
+                        There is a member in the system named &quot;deleteMe&quot; for testing purposes.<br />
+                        There is no user named &quot;DNE&quot;, which can be used as a failure test value. </td>
                 </tr>
                 <tr>
                     <td class="auto-style1">

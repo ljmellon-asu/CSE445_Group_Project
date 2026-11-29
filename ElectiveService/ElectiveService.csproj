@@ -163,6 +163,13 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\LogController.cs" />
     <Compile Include="Controllers\ValuesController.cs" />
+    <Compile Include="SitePages\changePass.aspx.cs">
+      <DependentUpon>changePass.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SitePages\changePass.aspx.designer.cs">
+      <DependentUpon>changePass.aspx</DependentUpon>
+    </Compile>
     <Compile Include="SitePages\logInPage.aspx.cs">
       <DependentUpon>logInPage.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
@@ -278,12 +285,26 @@
     <Compile Include="UserControl\MoviePreferences.ascx.designer.cs">
       <DependentUpon>MoviePreferences.ascx</DependentUpon>
     </Compile>
+    <Compile Include="UserControl\changePassword.ascx.cs">
+      <DependentUpon>changePassword.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\changePassword.ascx.designer.cs">
+      <DependentUpon>changePassword.ascx</DependentUpon>
+    </Compile>
     <Compile Include="UserControl\SignUp.ascx.cs">
       <DependentUpon>SignUp.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
     <Compile Include="UserControl\SignUp.ascx.designer.cs">
       <DependentUpon>SignUp.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="UserControl\logOut.ascx.cs">
+      <DependentUpon>logOut.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="UserControl\logOut.ascx.designer.cs">
+      <DependentUpon>logOut.ascx</DependentUpon>
     </Compile>
   </ItemGroup>
   <ItemGroup>
@@ -301,6 +322,7 @@
     <Content Include="Content\bootstrap-theme.min.css" />
     <Content Include="Content\bootstrap.css" />
     <Content Include="Content\bootstrap.min.css" />
+    <Content Include="SitePages\changePass.aspx" />
     <Content Include="SitePages\logInPage.aspx" />
     <Content Include="SitePages\LoginSignUpPage.aspx" />
     <Content Include="SitePages\memberPage.aspx" />
@@ -351,7 +373,9 @@
     <Content Include="Scripts\modernizr-2.8.3.js" />
     <Content Include="UserControl\Login.ascx" />
     <Content Include="UserControl\MoviePreferences.ascx" />
+    <Content Include="UserControl\changePassword.ascx" />
     <Content Include="UserControl\SignUp.ascx" />
+    <Content Include="UserControl\logOut.ascx" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

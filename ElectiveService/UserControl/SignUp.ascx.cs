@@ -34,7 +34,6 @@ namespace ElectiveService.UserControl
 
             if (signUpVal)
             {
-                Application["UserId"] = unameTxt.Text;
                 Session["Role"] = "Member";
                 FormsAuthentication.SetAuthCookie(unameTxt.Text, false);
                 Response.Redirect("~/SitePages/memberPage.aspx");

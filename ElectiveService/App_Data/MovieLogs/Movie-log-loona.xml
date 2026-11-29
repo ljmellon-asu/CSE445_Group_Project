@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Movies>
+  <Movie>
+    <Title>Swing Girls</Title>
+    <ReleaseDate>11 Sep 2004</ReleaseDate>
+    <Runtime>104 min</Runtime>
+    <Director>Shinobu Yaguchi</Director>
+    <Description>band (2), school (2), accidentally (1), brass (1), delinquent (1), form (1), girl (1), group (1), high (1), poison (1)</Description>
+    <PosterUrl>https://m.media-amazon.com/images/M/MV5BMzVlM2Q1ZTItN2ViMS00YjUxLTkzYTEtYTIxYjdjM2Y0YzYxXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg</PosterUrl>
+    <UserRating>90.0</UserRating>
+  </Movie>
+</Movies>

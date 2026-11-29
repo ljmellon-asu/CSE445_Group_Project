@@ -148,11 +148,22 @@ namespace ElectiveService.Services
 
         private string GetLogPath() 
         {
-            string userId = Convert.ToString(HttpContext.Current.Application["UserId"]);
+            if (HttpContext.Current == null ||
+                HttpContext.Current.User == null ||
+                HttpContext.Current.User.Identity == null ||
+                !HttpContext.Current.User.Identity.IsAuthenticated ||
+                string.IsNullOrWhiteSpace(HttpContext.Current.User.Identity.Name))
+            {
+                throw new InvalidOperationException("No authenticated member was found.");
+            }
+
+            string userId = HttpContext.Current.User.Identity.Name;
             string folder = HttpContext.Current.Server.MapPath("~/App_Data/MovieLogs");
             return Path.Combine(folder, "Movie-log-" + userId + ".xml");
         }
 
+        //director is fetched from letterboxd com using a webdownloader service
+        //since OMDB API does not provide director information
         private string GetDirector(string title) {
 
             //builds letterboxd url
@@ -197,8 +208,8 @@ namespace ElectiveService.Services
             }
         }
 
-
-       private string GetDescription(string title) {
+        //description is fetched from letterboxd.com 
+        private string GetDescription(string title) {
 
             //builds letterboxd url
             string filmTitleHyphens = title.Trim().ToLowerInvariant().Replace(' ', '-');
@@ -241,7 +252,6 @@ namespace ElectiveService.Services
                 {
                     description = descriptionNode.GetAttributeValue("content", "");
                     description = HtmlEntity.DeEntitize(description).Trim();
-                    // here would be where you could call the stem and top 10 function
                     return description;
 
                 }

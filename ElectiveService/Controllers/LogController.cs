@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 
 namespace ElectiveService.Controllers
 {
+    [Authorize]
     [RoutePrefix("api/log")]
     public class LogController : ApiController
     {

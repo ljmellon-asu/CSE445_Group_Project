@@ -16,7 +16,7 @@ namespace ElectiveService.SitePages
 
         protected void defaultButton_Click(object sender, EventArgs e)
         {
-            Response.Redirect("/SitePages/Default.aspx");
+            Response.Redirect("~/SitePages/Default.aspx");
         }
     }
 }

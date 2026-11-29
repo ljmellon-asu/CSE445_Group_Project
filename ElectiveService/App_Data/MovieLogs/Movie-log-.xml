@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Movies>
+  <Movie>
+    <Title>Swing Girls</Title>
+    <ReleaseDate>11 Sep 2004</ReleaseDate>
+    <Runtime>104 min</Runtime>
+    <Director>Shinobu Yaguchi</Director>
+    <Description>band (2), school (2), accidentally (1), brass (1), delinquent (1), form (1), girl (1), group (1), high (1), poison (1)</Description>
+    <PosterUrl>https://m.media-amazon.com/images/M/MV5BMzVlM2Q1ZTItN2ViMS00YjUxLTkzYTEtYTIxYjdjM2Y0YzYxXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg</PosterUrl>
+    <UserRating>100.0</UserRating>
+  </Movie>
+  <Movie>
+    <Title>The Matrix</Title>
+    <ReleaseDate>31 Mar 1999</ReleaseDate>
+    <Runtime>136 min</Runtime>
+    <Director>Lana Wachowski, Lilly Wachowski</Director>
+    <Description>computer (2), century (1), earth (1), fight (1), group (1), hacker (1), insurgent (1), join (1), matrix (1), nd (1)</Description>
+    <PosterUrl>https://m.media-amazon.com/images/M/MV5BN2NmN2VhMTQtMDNiOS00NDlhLTliMjgtODE2ZTY0ODQyNDRhXkEyXkFqcGc@._V1_QL75_UX380_CR0,4,380,562_.jpg</PosterUrl>
+    <UserRating>90.0</UserRating>
+  </Movie>
+  <Movie>
+    <Title>Eternal Sunshine of the Spotless Mind</Title>
+    <ReleaseDate>19 Mar 2004</ReleaseDate>
+    <Runtime>108 min</Runtime>
+    <Director>Michel Gondry</Director>
+    <Description>memory (2), away (1), barish (1), correct (1), decide (1), erase (1), fade (1), girlfriend (1), heartbroken (1), however (1)</Description>
+    <PosterUrl>https://m.media-amazon.com/images/M/MV5BMTY4NzcwODg3Nl5BMl5BanBnXkFtZTcwNTEwOTMyMw@@._V1_QL75_UX380_CR0,0,380,562_.jpg</PosterUrl>
+    <UserRating>100.0</UserRating>
+  </Movie>
+</Movies>

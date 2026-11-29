@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -13,31 +14,42 @@ namespace ElectiveService
         {
                  lblCount.Text = Application["VisitorCount"].ToString();
 
-                 if (string.IsNullOrEmpty(Application["UserId"].ToString()))
+                 if (!User.Identity.IsAuthenticated)
                  {
                      lblUser.Text = "None";
                  }
                  else
-                     lblUser.Text = Application["UserID"].ToString();
+                     lblUser.Text = User.Identity.Name;
+
+
+            if (User.Identity.IsAuthenticated && Session["Role"] == null)
+            {
+                FormsAuthentication.SignOut();
+                Session.Clear();
+                Session.Abandon();
+                Response.Redirect("~/SitePages/Default.aspx");
+                return;
+            }
         }
 
         protected void MemberButton_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(Application["UserId"].ToString()))
+            if (User.Identity.IsAuthenticated)
             {
                 Response.Redirect("~/SitePages/memberPage.aspx");
             }
             else
             {
-                Response.Redirect("~/SitePages/LoginSignUpPage.aspx");
+                Response.Redirect("~/SitePages/LoginSignUpPage.aspx?destination=member");
             }
         }
 
         protected void StaffButton_Click(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(Application["UserId"].ToString()))
-            {
-                if (Application["isStaff"].ToString() == "true")
+
+            if(User.Identity.IsAuthenticated) {
+               
+                if (string.Equals(Session["Role"] as string, "Staff", StringComparison.Ordinal))
                 {
                     Response.Redirect("~/SitePages/staffPage.aspx");
                 }
