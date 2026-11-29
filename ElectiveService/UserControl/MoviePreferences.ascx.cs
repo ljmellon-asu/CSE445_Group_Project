@@ -22,14 +22,18 @@ namespace ElectiveService.UserControl
         //this save button utilzises CookieHelper to save and store a user profile
         protected void btnSave_Click(object sender, EventArgs e)
         {
-            //ensure a username is 1-20 letters, or numbers or underscores to ensure it does not mess with the cookie
-            if (!Regex.IsMatch(txtUsername.Text.Trim(), "^[A-Za-z0-9_]{1,20}$"))
+            // Make sure the user is logged in
+            if (!Context.User.Identity.IsAuthenticated)
             {
-                lblProfile.Text = "Error: username must be 1-20 letters, numbers or underscores.";
+                lblProfile.Text = "Please log in to save preferences.";
                 return;
             }
-            CookieHelper.SaveProfile(Response, txtUsername.Text.Trim(), ddlGenre.SelectedValue);
-            lblProfile.Text = "Profile saved successfully.";
+
+            //save username from current authenticated username
+            string username = Context.User.Identity.Name;
+
+            CookieHelper.SaveProfile(Response,username,ddlGenre.SelectedValue);
+            lblProfile.Text = "Preferences saved successfully.";
         }
 
         //Read button to retreive information from a prev saved cookie

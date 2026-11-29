@@ -1,10 +1,6 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="MoviePreferences.ascx.cs" Inherits="ElectiveService.UserControl.MoviePreferences" %>
 <h3>Movie Preferences</h3>
 
-<p>Enter your username:</p>
-
-<asp:TextBox ID="txtUsername" runat="server" />
-
 <p>Select your favorite movie genre:</p>
 
 <asp:DropDownList ID="ddlGenre" runat="server">

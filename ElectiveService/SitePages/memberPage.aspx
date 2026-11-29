@@ -1,5 +1,8 @@
 ﻿<%@ Page Language="C#" AutoEventWireup="true"  Async="true" CodeBehind="memberPage.aspx.cs" Inherits="ElectiveService.SitePages.memberPage" %>
 
+<%@ Register Src="~/UserControl/MoviePreferences.ascx" TagPrefix="uc" TagName="MoviePreferences" %>
+
+
 <!DOCTYPE html>
 
 <html xmlns="http://www.w3.org/1999/xhtml">
@@ -21,7 +24,12 @@
             <hr />
         </div>
 
+            
+            <hr />
 
+            <uc:MoviePreferences ID="MoviePreferences1" runat="server" />
+
+            <hr />
         <p>
     Movie Title:<asp:TextBox ID="TitleTbox" runat="server"></asp:TextBox>
     Release Year:
