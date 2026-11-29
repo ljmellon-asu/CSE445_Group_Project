@@ -84,14 +84,14 @@
                     <td>Global event handler, handles application startup events, session
                         <br />
                         start events, and application error events. Reroutes user to an error page when an error occurs, and also tracks the total visits to the site which is displayed on the landing page. </td>
-                    <td>C# code as script in Global.asax file, Uses json to store visitor state.</td>
+                    <td>C# code as script in Global.asax file, Uses XML to store visitor state.</td>
                     <td><a href="<%= ResolveUrl("~/tryItPages/Global_asax_tryit.aspx") %>">TryIt</a></td>
                 </tr>
                 <tr>
                     <td>Lauren Mellon</td>
                     <td>Rest Service</td>
                     <td class>
-                        <p>This service will take user input about what movie they watched, and the users rating and store it in JSON format.</p>
+                        <p>This service will take user input about what movie they watched, and the users rating and store it in XML format.</p>
                         <p>Parameter Types: String (title) String(year) decimal (Rating)</p>
                         <p>Return Type: Task</p>
                     </td>
