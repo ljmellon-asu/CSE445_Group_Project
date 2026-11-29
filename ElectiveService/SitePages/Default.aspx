@@ -50,7 +50,7 @@
                     <th colspan="5">Application and Components Summary Table</th>
                 </tr>
                 <tr>
-                    <th colspan="5">Percentage of Overall Contribution : Lauren Mellon: -- Sushant Vissa: -- Kyle Kim --</th>
+                    <th colspan="5">Percentage of Overall Contribution : Lauren Mellon: 33% Sushant Vissa: 33% Kyle Kim: 34%</th>
                 </tr>
                 <tr>
                     <th scope="col">Provider Name</th>

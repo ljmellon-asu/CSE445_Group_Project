@@ -11,6 +11,11 @@ namespace ElectiveService.SitePages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
+            // only staff can see this page
+            if ((string)Session["Role"] != "Staff")
+            {
+                Response.Redirect("~/SitePages/logInPage.aspx");
+            }
 
         }
 
