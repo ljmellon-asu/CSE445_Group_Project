@@ -7,11 +7,11 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace ElectiveService
+namespace ElectiveService.SitePages
 {
 
 
-    public partial class Default
+    public partial class logInPage
     {
 
         /// <summary>
@@ -24,30 +24,21 @@ namespace ElectiveService
         protected global::System.Web.UI.HtmlControls.HtmlForm form1;
 
         /// <summary>
-        /// MemberButton control.
+        /// defaultButton control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button MemberButton;
+        protected global::System.Web.UI.WebControls.Button defaultButton;
 
         /// <summary>
-        /// StaffButton control.
+        /// Login1 control.
         /// </summary>
         /// <remarks>
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Button StaffButton;
-
-        /// <summary>
-        /// lblCount control.
-        /// </summary>
-        /// <remarks>
-        /// Auto-generated field.
-        /// To modify move field declaration from designer file to code-behind file.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label lblCount;
+        protected global::ElectiveService.UserControl.WebUserControl1 Login1;
     }
 }

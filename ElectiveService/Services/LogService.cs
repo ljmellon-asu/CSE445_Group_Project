@@ -1,99 +1,105 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Net.Http;
-using System.Threading.Tasks;
-using System.Web;
+﻿using HtmlAgilityPack;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
+using System.Net.Http;
+using System.Security.Policy;
+using System.ServiceModel;
+using System.Threading.Tasks;
+using System.Web;
+using System.Xml;
+using WebDownloadingService;
 
 namespace ElectiveService.Services
 {
 
-    // LogEntry class to represent a movie log entry
+    // Represent a movie log entry
     public class LogEntry
     {
         public string Title { get; set; }
         public string ReleaseDate { get; set; }
         public string Runtime { get; set; }
+        public string Director { get; set; }
+        public string Description { get; set; }
         public string PosterUrl { get; set; }
         public decimal UserRating { get; set; }
 
     }
-    // LogService class to handle logging of movie information
+    // Handle logging of movie information
     public class LogService
     {
-        // Static HttpClient instance to be reused for all requests
+        
         private static readonly HttpClient myClient = new HttpClient();
-        // Lock object to ensure thread-safe access to the log file
+        
         private static readonly object FileLock = new object();
 
-        // Method to log movie information by fetching details from the OMDB API
+        // Log movie information by fetching details from the OMDB API
         public async Task LogMovie(string title, string year, decimal rating) 
         {
-            // Retrieve the OMDB API key from the application settings and validate it
+     
             string key = System.Configuration.ConfigurationManager.AppSettings["OmdbApiKey"];
 
             if (string.IsNullOrWhiteSpace(key))
                 throw new InvalidOperationException("The OMDB API key is not configured.");
 
-            // Validate the input parameters
+      
             if (string.IsNullOrWhiteSpace(title)) {
                 throw new ArgumentException("Movie title is required.", nameof(title));
             }
             if (string.IsNullOrWhiteSpace(year)) {
                 throw new ArgumentException("Release year is required.", nameof(year));
             }
-
-            // Construct the URL for the OMDB API request
+            
             string url = "https://www.omdbapi.com/?apikey=" + Uri.EscapeDataString(key)
                 + "&t=" + Uri.EscapeDataString(title)
                 + "&y=" + Uri.EscapeDataString(year);
-
-            // Make the HTTP GET request to the OMDB API and parse the JSON response
+            
             string json = await myClient.GetStringAsync(url);
             JObject movie = JObject.Parse(json);
 
             if ((string)movie["Response"] != "True") {
                 throw new InvalidOperationException((string)movie["Error"]);
             }
-            // Create a new LogEntry object with the retrieved movie details and user rating
+
             var entry = new LogEntry
             {
                 Title = (string)movie["Title"],
                 ReleaseDate = (string)movie["Released"],
                 Runtime = (string)movie["Runtime"],
+                Director = GetDirector((string)movie["Title"]),
+                Description = GetDescription((string)movie["Title"]),
                 UserRating = rating,
                 PosterUrl = (string)movie["Poster"]
             };
-            // Lock the file access to ensure thread safety while writing to the log file
+            // Lock file access to ensure thread safety while writing to log file
             lock (FileLock)
             {
                 List<LogEntry> log = GetLog();
                 log.Add(entry);
 
-                // Write the updated log to the JSON file in the App_Data directory
+                
                 string path = GetLogPath();
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
-                File.WriteAllText(path, JsonConvert.SerializeObject(log, Formatting.Indented));
+                File.WriteAllText(path, JsonConvert.SerializeObject(log, Newtonsoft.Json.Formatting.Indented));
             }
 
         }
-        // Method to retrieve the current log entries from the JSON file
+        
         public List<LogEntry> GetLog() 
         {
             string path = GetLogPath();
             
-            // Check if the log file exists; if not, return an empty list
+        
             if (!File.Exists(path)) {
                 return new List<LogEntry>();
             }
-            // Read the JSON content from the log file and deserialize it into a list of LogEntry objects
+            
             string json = File.ReadAllText(path);
             return JsonConvert.DeserializeObject<List<LogEntry>>(json) ?? new List<LogEntry>();
         }
-
-        // Method to clear the log by overwriting the log file with an empty JSON array
         public void ClearLog()
         {
             lock (FileLock)
@@ -104,13 +110,121 @@ namespace ElectiveService.Services
             }
         }
 
-        // Private helper method to get the path to the log file in the App_Data directory
         private string GetLogPath() 
         {
-            return HttpContext.Current.Server.MapPath("~/App_Data/Movie-log.json");
+            string userId = Convert.ToString(HttpContext.Current.Application["UserId"]);
+            string folder = HttpContext.Current.Server.MapPath("~/App_Data/MovieLogs");
+            return Path.Combine(folder, "Movie-log-" + userId + ".json");
+        }
+
+        private string GetDirector(string title) {
+
+            //builds letterboxd url
+            string filmTitleHyphens = title.Trim().ToLowerInvariant().Replace(' ', '-');
+            string letterboxdURL = "https://letterboxd.com/film/" + filmTitleHyphens + "/";
+
+
+            try
+            {
+                BasicHttpBinding binding = new BasicHttpBinding();
+                binding.MaxReceivedMessageSize = 10485760;
+                binding.ReaderQuotas.MaxStringContentLength = 10485760;
+                EndpointAddress address = new EndpointAddress(ConfigurationManager.AppSettings["DownloadServiceUrl"]);
+
+                ChannelFactory<IWebDownloadService> factory = new ChannelFactory<IWebDownloadService>(binding, address);
+                IWebDownloadService client = factory.CreateChannel();
+                string HtmlString = client.WebDownload(letterboxdURL);
+                factory.Close();
+
+                if (HtmlString.StartsWith("ERROR:", StringComparison.OrdinalIgnoreCase)) {
+                    return "N/A";
+                }
+
+                var doc = new HtmlDocument();
+                doc.LoadHtml(HtmlString);
+
+                //finds the data we want in the html 
+                var label = doc.DocumentNode.SelectSingleNode("//meta[@name='twitter:label1']");
+                var director = doc.DocumentNode.SelectSingleNode("//meta[@name='twitter:data1']");
+
+                if (label == null || director == null || !string.Equals(label.GetAttributeValue("content", "").Trim(), "Directed by", StringComparison.OrdinalIgnoreCase))
+                {
+                    return "N/A";
+                }
+
+                return HtmlEntity.DeEntitize(director.GetAttributeValue("content", "")).Trim();
+
+            }
+            catch (Exception ex)
+            {
+                return "N/A";
+            }
+        }
+
+
+       private string GetDescription(string title) {
+
+            //builds letterboxd url
+            string filmTitleHyphens = title.Trim().ToLowerInvariant().Replace(' ', '-');
+            string letterboxdURL = "https://letterboxd.com/film/" + filmTitleHyphens + "/";
+
+
+            try
+            {
+                BasicHttpBinding binding = new BasicHttpBinding();
+                binding.MaxReceivedMessageSize = 10485760;
+                binding.ReaderQuotas.MaxStringContentLength = 10485760;
+                EndpointAddress address = new EndpointAddress(ConfigurationManager.AppSettings["DownloadServiceUrl"]);
+
+                ChannelFactory<IWebDownloadService> factory = new ChannelFactory<IWebDownloadService>(binding, address);
+                IWebDownloadService client = factory.CreateChannel();
+                string HtmlString = client.WebDownload(letterboxdURL);
+                factory.Close();
+
+                if (HtmlString.StartsWith("ERROR:", StringComparison.OrdinalIgnoreCase))
+                {
+                    return "N/A";
+                }
+
+                var doc = new HtmlDocument();
+                doc.LoadHtml(HtmlString);
+
+
+                //checks both spots the description might be in on letterboxd html result
+                var descriptionNode = doc.DocumentNode.SelectSingleNode("//meta[@name='description']");
+
+                if (descriptionNode == null)
+                {
+                    descriptionNode = doc.DocumentNode.SelectSingleNode(
+                        "//meta[@property='og:description']");
+                }
+
+                string description = null;
+
+                if (descriptionNode != null)
+                {
+                    description = descriptionNode.GetAttributeValue("content", "");
+                    description = HtmlEntity.DeEntitize(description).Trim();
+                    // here would be where you could call the stem and top 10 function
+                    return description;
+
+                }
+                else
+                {
+                    return "N/A";
+                }
+            }
+
+            catch (Exception ex)
+            {
+                return "N/A";
+            }
+        }
+
+            
         }
 
     }
- }
+ 
     
      

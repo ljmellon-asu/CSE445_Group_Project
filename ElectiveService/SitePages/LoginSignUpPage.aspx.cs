@@ -7,11 +7,20 @@ using System.Web.UI.WebControls;
 
 namespace ElectiveService
 {
-    public partial class Default : System.Web.UI.Page
+    public partial class Login : System.Web.UI.Page
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-                 lblCount.Text = Application["VisitorCount"].ToString();
+
         }
+
+
+        protected void defaultButton_Click(object sender, EventArgs e)
+        {
+            Response.Redirect("/SitePages/Default.aspx");
+
+        }
+
     }
 }
+

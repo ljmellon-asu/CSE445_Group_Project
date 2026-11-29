@@ -32,6 +32,11 @@ namespace ElectiveService
 
             Application["VisitorCount"] = data.TotalVisits;
 
+
+            Application["UserId"] = "";
+            Application["isStaff"] = "false";
+
+
             AreaRegistration.RegisterAllAreas();
             GlobalConfiguration.Configure(WebApiConfig.Register);
             FilterConfig.RegisterGlobalFilters(GlobalFilters.Filters);
@@ -42,7 +47,7 @@ namespace ElectiveService
 
         protected void Application_Error(object sender, EventArgs e)
         {
-            Response.Redirect("~/error.aspx");
+            Response.Redirect("~/SitePages/error.aspx");
         }
 
         protected void Session_Start(object sender, EventArgs e)

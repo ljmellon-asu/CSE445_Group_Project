@@ -33,9 +33,15 @@
            <h1 style="text-align: center">Welcome to Group 31&#39;s Default page !</h1>
             <p style="text-align: center">This Application is a movie logging service, you enter the name and year the film you wish to log, and your score (not limited to just 1-5, so you have full control) and the application will store your review in a log. You can retreive this log or delete it completly. </p> 
             <div class ="buttons">
-                 <asp:Button ID="MemberButton" runat="server" Text="Members Page" />
-                 <asp:Button ID="StaffButton" runat="server" Text="Staff Page" />
+                 <asp:Button ID="MemberButton" runat="server" Text="Members Page" OnClick="MemberButton_Click" />
+                 <asp:Button ID="StaffButton" runat="server" Text="Staff Page" OnClick="StaffButton_Click" />
             &nbsp;Total Site Visits: <asp:Label ID="lblCount" runat="server" />
+            &nbsp;Currently Logged in User: <asp:Label ID ="lblUser" runat="server" />
+
+            &nbsp;<asp:Label ID="denyLabel" runat="server" ForeColor="Red" Text="&lt;- You do not have aceess to the staff page." Visible="False"></asp:Label>
+
+            &nbsp;&nbsp;&nbsp;
+
             </div>
         </div>
     </form>
@@ -62,7 +68,7 @@
                     <td>default aspx page</td>
                     <td class>The public Default Page that describes the application, links to other pages, and hosts the component summary table.</td>
                     <td>GUI design and C#/ HTML code behind GUI</td>
-                    <td><a href="<%= ResolveUrl("~/Default.aspx") %>">TryIt</a></td>
+                    <td><a href="<%= ResolveUrl("~/SitePages/Default.aspx") %>">TryIt</a></td>
                 </tr>
                 <tr>
                     <td>Lauren Mellon</td>
@@ -71,7 +77,7 @@
                         <br />
                         start events, and application error events. Reroutes user to an error page when an error occurs, and also tracks the total visits to the site which is displayed on the landing page. </td>
                     <td>C# code as script in Global.asax file, Uses json to store visitor state.</td>
-                    <td><a href="<%= ResolveUrl("~/Global_asax_tryit.aspx") %>">TryIt</a></td>
+                    <td><a href="<%= ResolveUrl("~/tryItPages/Global_asax_tryit.aspx") %>">TryIt</a></td>
                 </tr>
                 <tr>
                     <td>Lauren Mellon</td>
@@ -84,7 +90,7 @@
                     <td>
                         Uses the <a href="https://www.omdbapi.com/">OMDB api</a>, This component will be used on the member page.
                     </td>
-                    <td><a href="<%= ResolveUrl("~/logTryIt.aspx") %>">TryIt</a></td>
+                    <td><a href="<%= ResolveUrl("~/tryItPages/logTryIt.aspx") %>">TryIt</a></td>
                 </tr>
                 <tr>
                     <td>Lauren Mellon</td>
@@ -95,7 +101,7 @@
                     <td>
                         This component will be used on the member and staff page, uses required field validator from the visual studio toolbox.
                     </td>
-                    <td><a href="<%= ResolveUrl("~/loginUserControlTryIt.aspx") %>">TryIt</a></td>
+                    <td><a href="<%= ResolveUrl("~/tryItPages/loginUserControlTryIt.aspx") %>">TryIt</a></td>
                 </tr>
                 <tr>
                     <td>Kyle Kim</td>
@@ -106,7 +112,7 @@
                         <p>Output: a lowercase hex hash string, or true/false for the check.</p>
                     </td>
                     <td>PasswordHasher.Hash(string) and PasswordHasher.Verify(string, string) using System.Security.Cryptography.SHA256. Used on kyleTryIt.aspx, and will be used for member/staff login.</td>
-                    <td><a href="<%= ResolveUrl("~/kyleTryIt.aspx#hash") %>">TryIt</a></td>
+                    <td><a href="<%= ResolveUrl("~/tryItPages/kyleTryIt.aspx#hash") %>">TryIt</a></td>
                 </tr>
                 <tr>
                     <td>Kyle Kim</td>
@@ -117,7 +123,7 @@
                         <p>Output: true/false, shown as Correct or Incorrect.</p>
                     </td>
                     <td>The .ashx draws a 150x50 PNG with System.Drawing and stores the code in Session[&quot;captcha&quot;]. Verify() compares the typed text to the session value. Used on kyleTryIt.aspx, and will be used on the login page.</td>
-                    <td><a href="<%= ResolveUrl("~/kyleTryIt.aspx#captcha") %>">TryIt</a></td>
+                    <td><a href="<%= ResolveUrl("~/tryItPages/kyleTryIt.aspx#captcha") %>">TryIt</a></td>
                 </tr>
                 <tr>
                     <td>Kyle Kim</td>
@@ -128,7 +134,7 @@
                         <p>Output: String (the page text, or an ERROR message)</p>
                     </td>
                     <td>WebClient with a User-Agent header, only http and https addresses are accepted. Deployed on WebStrar and called with ChannelFactory (BasicHttpBinding) from kyleTryIt.aspx.</td>
-                    <td><a href="<%= ResolveUrl("~/kyleTryIt.aspx#download") %>">TryIt</a></td>
+                    <td><a href="<%= ResolveUrl("~/tryItPages/kyleTryIt.aspx#download") %>">TryIt</a></td>
                 </tr>
                 <tr>
                     <td>Kyle Kim</td>
@@ -139,7 +145,29 @@
                         <p>Output: String[] in JSON</p>
                     </td>
                     <td>WebClient, regex markup stripping, a stop word list and a simple suffix stemmer. Called with WebClient from kyleTryIt.aspx.</td>
-                    <td><a href="<%= ResolveUrl("~/kyleTryIt.aspx#top10") %>">TryIt</a></td>
+                    <td><a href="<%= ResolveUrl("~/tryItPages/kyleTryIt.aspx#top10") %>">TryIt</a></td>
+                </tr>
+                <tr>
+                    <td>Kyle Kim</td>
+                    <td>AccountStore (class) with Member.xml and Staff.xml</td>
+                    <td class>
+                        <p>Stores member and staff accounts in XML files and checks a login against them.</p>
+                        <p>Inputs: username and password.</p>
+                        <p>Output: the role (Member or Staff), or nothing if the login is wrong.</p>
+                    </td>
+                    <td>AccountStore.Validate, Enroll and ChangePassword using System.Xml.Linq and HashLib. Passwords are stored as hashes. Used on enroll.aspx, and Validate will be used by the login page.</td>
+                    <td><a href="<%= ResolveUrl("~/tryItPages/enroll.aspx") %>">TryIt</a></td>
+                </tr>
+                <tr>
+                    <td>Kyle Kim</td>
+                    <td>enroll.aspx (self-enrollment page)</td>
+                    <td class>
+                        <p>Lets a new user sign up, and lets a member change a password.</p>
+                        <p>Inputs: username and password (sign up), username, old password and new password (change).</p>
+                        <p>Output: a message saying whether it worked.</p>
+                    </td>
+                    <td>Calls AccountStore.Enroll and AccountStore.ChangePassword, which hash the password with HashLib before saving it to Member.xml.</td>
+                    <td><a href="<%= ResolveUrl("~/tryItPages/enroll.aspx") %>">TryIt</a></td>
                 </tr>
                 <tr>
                     <td>Sushant Vissa</td>
@@ -149,7 +177,7 @@
                         <p>Inputs: String(username) + String(favoritegenre) Outputs: Saved username, favorite genre and data/time saved</p>
                     </td>
                         <td>Uses CookieHelper.SaveProfile and CookieHelper.GetProfile Alongside System.Web.HttpCookie, Response.Cookies, Request.Cookies. Used in MoviePreferences.ascx</td>
-                        <td><a href="<%= ResolveUrl("~/cookieStemTryIt.aspx#preferences") %>">TryIt</a></td>
+                        <td><a href="<%= ResolveUrl("~/tryItPages/cookieStemTryIt.aspx#preferences") %>">TryIt</a></td>
                 </tr>
                 <tr>
                     <td>Sushant Vissa</td>
@@ -159,7 +187,7 @@
                         <p>Inputs: String (username), String (selected genre) Outputs: Displays the saved username, genre, and date</p>
                     </td>
                         <td>ASP.NET TextBox and DropDownList, Button, Label controls with C# code. btnSave_Click() allows for saving user information using cookies, and btnRead_Click() retrieves information. Used on cookieStemTryIt.aspx</td>
-                        <td><a href="<%= ResolveUrl("~/cookieStemTryIt.aspx#preferences") %>">TryIt</a></td>
+                        <td><a href="<%= ResolveUrl("~/tryItPages/cookieStemTryIt.aspx#preferences") %>">TryIt</a></td>
                     </tr>
                 <tr>
                     <td>Sushant Vissa</td>
@@ -169,7 +197,7 @@
                         <p>Input: string text Output: string</p>
                     </td>
                         <td>C# string manipulation, stemming algorithm and WCF rest service</td>
-                        <td><a href="<%= ResolveUrl("~/cookieStemTryIt.aspx#preferences") %>">TryIt</a></td>
+                        <td><a href="<%= ResolveUrl("~/tryItPages/cookieStemTryIt.aspx#preferences") %>">TryIt</a></td>
                 </tr>
             </tbody>
         </table>
