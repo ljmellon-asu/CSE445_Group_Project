@@ -85,5 +85,32 @@ namespace Top10ContentWordsService
                 return new[] { "ERROR: " + ex.Message };
             }
         }
+
+
+        //bellow method will get top ten words from a text string that has already been stemmed, it takes a input of a string and ouputs an array that has the top 10 words and their respetcive count
+        //text given as input here is output of the stemming service
+        public string[] Top10FromText(string text)
+        {
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return new string[0];
+            }
+
+            var counts = new Dictionary<string, int>();
+            foreach (Match match in Regex.Matches(text, "[A-Za-z]+"))
+            {
+                string word = match.Value.ToLower();
+
+                // short words and stopwords are ignored here
+                if (word.Length < 2 || stopWords.Contains(word))
+                    continue;
+                if (!counts.ContainsKey(word))
+                    counts[word] = 0;
+
+                counts[word]++;
+            }
+            return counts.OrderByDescending(pair => pair.Value).ThenBy(pair => pair.Key).Take(10).Select(pair => pair.Key + " (" + pair.Value + ")").ToArray();
+        }
+
     }
 }

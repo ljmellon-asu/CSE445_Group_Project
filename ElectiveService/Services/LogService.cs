@@ -6,6 +6,8 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.IO;
 using System.Net.Http;
+using System.Net;
+using System.Web.Script.Serialization;
 using System.Security.Policy;
 using System.ServiceModel;
 using System.Threading.Tasks;
@@ -70,7 +72,7 @@ namespace ElectiveService.Services
                 ReleaseDate = (string)movie["Released"],
                 Runtime = (string)movie["Runtime"],
                 Director = GetDirector((string)movie["Title"]),
-                Description = GetDescription((string)movie["Title"]),
+                Description = GetTop10FromDescription(GetDescription((string)movie["Title"])),
                 UserRating = rating,
                 PosterUrl = (string)movie["Poster"]
             };
@@ -221,10 +223,51 @@ namespace ElectiveService.Services
             }
         }
 
-            
+
+        // bellow methods will take a movie description and get the top 10 words from it
+        private string GetTop10FromDescription(string description)
+        {
+            if (string.IsNullOrWhiteSpace(description) || description == "N/A")
+            {
+                return "N/A";
+            }
+            try
+            {
+                JavaScriptSerializer serializer = new JavaScriptSerializer();
+
+                // first use stemming service by calling it
+                string stemUrl = ConfigurationManager.AppSettings["StemmingUrl"];
+                string stemmedText;
+
+                using (WebClient client = new WebClient())
+                {
+                    client.Headers[HttpRequestHeader.ContentType] = "application/json";
+                    string response = client.UploadString(stemUrl, "POST", serializer.Serialize(description));
+                    stemmedText = serializer.Deserialize<string>(response);
+                }
+
+                // take output of stemming service (stemmed text) and send it as input for top10 service
+                string topUrl = ConfigurationManager.AppSettings["Top10Url"];
+                topUrl = topUrl.TrimEnd('/') + "/Top10FromText";
+                using (WebClient client = new WebClient())
+                {
+                    client.Headers[HttpRequestHeader.ContentType] = "application/json";
+                    string response = client.UploadString(topUrl, "POST", serializer.Serialize(stemmedText));
+                    string[] topWords = serializer.Deserialize<string[]>(response);
+                    return string.Join(", ", topWords);
+                }
+            }
+            catch (Exception)
+            {
+                return "Top 10 analysis unavailable.";
+            }
         }
 
+
+
     }
+
+}
  
     
      
