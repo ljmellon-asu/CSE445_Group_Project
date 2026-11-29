@@ -7,30 +7,21 @@ using System.Web.Mvc;
 using System.Web.Optimization;
 using System.Web.Routing;
 using System.IO;
-using Newtonsoft.Json;
+using System.Xml.Linq;
 
 namespace ElectiveService
 {
 
-    public class VisitCountData
-    {
-        [JsonProperty("totalVisits")]
-        public int TotalVisits { get; set; }
-    }
     public class WebApiApplication : System.Web.HttpApplication
     {
 
         protected void Application_Start()
         {
-            string path = Server.MapPath("~/App_Data/visit-count.json");
-            string json = File.ReadAllText(path);
-            VisitCountData data = JsonConvert.DeserializeObject<VisitCountData>(json);
+            // reads the saved visit count from the XML file
+            string path = Server.MapPath("~/App_Data/visit-count.xml");
+            XDocument doc = XDocument.Load(path);
 
-            if (data == null) {
-                throw new InvalidDataException("invalid json content.");
-            }
-
-            Application["VisitorCount"] = data.TotalVisits;
+            Application["VisitorCount"] = (int)doc.Root.Element("TotalVisits");
 
 
             Application["UserId"] = "";
@@ -56,10 +47,9 @@ namespace ElectiveService
             try
             {
                 int newCount = Convert.ToInt32(Application["VisitorCount"] ?? 0) + 1;
-                string path = Server.MapPath("~/App_Data/visit-count.json");
+                string path = Server.MapPath("~/App_Data/visit-count.xml");
 
-                var data = new VisitCountData { TotalVisits = newCount };
-                File.WriteAllText(path, JsonConvert.SerializeObject(data, Formatting.Indented));
+                new XDocument(new XElement("VisitCount", new XElement("TotalVisits", newCount))).Save(path);
 
                 Application["VisitorCount"] = newCount;
             }

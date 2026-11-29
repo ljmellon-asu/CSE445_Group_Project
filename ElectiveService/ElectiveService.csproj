@@ -342,7 +342,7 @@
     <Content Include="tryItPages\logTryIt.aspx" />
     <Content Include="SitePages\error.aspx" />
     <Content Include="tryItPages\Global_asax_tryit.aspx" />
-    <Content Include="App_Data\visit-count.json" />
+    <Content Include="App_Data\visit-count.xml" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.4.1.js" />
     <Content Include="Scripts\jquery-3.4.1.min.js" />

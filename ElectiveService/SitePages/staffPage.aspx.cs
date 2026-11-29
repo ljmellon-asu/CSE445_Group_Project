@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+﻿using System.Xml.Linq;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,10 +42,9 @@ namespace ElectiveService.SitePages
             try
             {
                 int newCount = 0;
-                string path = Server.MapPath("~/App_Data/visit-count.json");
+                string path = Server.MapPath("~/App_Data/visit-count.xml");
 
-                var data = new VisitCountData { TotalVisits = newCount };
-                File.WriteAllText(path, JsonConvert.SerializeObject(data, Formatting.Indented));
+                new XDocument(new XElement("VisitCount", new XElement("TotalVisits", newCount))).Save(path);
 
                 Application["VisitorCount"] = newCount;
             }

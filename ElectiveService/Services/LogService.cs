@@ -13,6 +13,8 @@ using System.ServiceModel;
 using System.Threading.Tasks;
 using System.Web;
 using System.Xml;
+using System.Xml.Linq;
+using System.Linq;
 using WebDownloadingService;
 
 namespace ElectiveService.Services
@@ -85,7 +87,7 @@ namespace ElectiveService.Services
                 
                 string path = GetLogPath();
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
-                File.WriteAllText(path, JsonConvert.SerializeObject(log, Newtonsoft.Json.Formatting.Indented));
+                SaveLog(path, log);
             }
 
         }
@@ -99,8 +101,40 @@ namespace ElectiveService.Services
                 return new List<LogEntry>();
             }
             
-            string json = File.ReadAllText(path);
-            return JsonConvert.DeserializeObject<List<LogEntry>>(json) ?? new List<LogEntry>();
+            // reads each Movie element from the user's XML log
+            List<LogEntry> log = new List<LogEntry>();
+            foreach (XElement movie in XDocument.Load(path).Root.Elements("Movie"))
+            {
+                log.Add(new LogEntry
+                {
+                    Title = (string)movie.Element("Title"),
+                    ReleaseDate = (string)movie.Element("ReleaseDate"),
+                    Runtime = (string)movie.Element("Runtime"),
+                    Director = (string)movie.Element("Director"),
+                    Description = (string)movie.Element("Description"),
+                    PosterUrl = (string)movie.Element("PosterUrl"),
+                    UserRating = (decimal)movie.Element("UserRating")
+                });
+            }
+            return log;
+        }
+
+        // writes the whole log to the user's XML file
+        private void SaveLog(string path, List<LogEntry> log)
+        {
+            XElement root = new XElement("Movies");
+            foreach (LogEntry entry in log)
+            {
+                root.Add(new XElement("Movie",
+                    new XElement("Title", entry.Title),
+                    new XElement("ReleaseDate", entry.ReleaseDate),
+                    new XElement("Runtime", entry.Runtime),
+                    new XElement("Director", entry.Director),
+                    new XElement("Description", entry.Description),
+                    new XElement("PosterUrl", entry.PosterUrl),
+                    new XElement("UserRating", entry.UserRating)));
+            }
+            new XDocument(root).Save(path);
         }
         public void ClearLog()
         {
@@ -108,7 +142,7 @@ namespace ElectiveService.Services
             {
                 string path = GetLogPath();
                 Directory.CreateDirectory(Path.GetDirectoryName(path));
-                File.WriteAllText(path, "[]");
+                SaveLog(path, new List<LogEntry>());
             }
         }
 
@@ -116,7 +150,7 @@ namespace ElectiveService.Services
         {
             string userId = Convert.ToString(HttpContext.Current.Application["UserId"]);
             string folder = HttpContext.Current.Server.MapPath("~/App_Data/MovieLogs");
-            return Path.Combine(folder, "Movie-log-" + userId + ".json");
+            return Path.Combine(folder, "Movie-log-" + userId + ".xml");
         }
 
         private string GetDirector(string title) {
