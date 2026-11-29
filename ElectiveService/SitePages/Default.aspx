@@ -226,6 +226,16 @@
                         <td>C# string manipulation, stemming algorithm and WCF rest service, used in LoginService.cs to process movie descriptions</td>
                         <td><a href="<%= ResolveUrl("~/tryItPages/cookieStemTryIt.aspx#preferences") %>">TryIt</a></td>
                 </tr>
+                 <tr>
+                    <td>Sushant Vissa</td>
+                    <td>Movie Description Word Analysis (Service Integration)</td>
+                    <td class>
+                        <p>Combines both the Stemming and Top10Word services. It takes a movie description and stems the text from it and then resturns the top 10 words from that stemmed text and each words count</p>
+                        
+                    </td>
+                        <td>Used in LogService.cs, calls the Stemming(string text) and feeds it to Kyles Top10FromText(string text). Results are dispalyed on the movie log on the Member Page</td>
+                        <td>Log in on member page and log a movie</td>
+                </tr>
             </tbody>
         </table>
     </div>

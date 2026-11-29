@@ -46,15 +46,22 @@ namespace ElectiveService.UserControl
         //the bloew label will display the stored user profile from a saved cookie
         private void ShowProfile()
         {
+            // confirms a user is signed in before displaying cookei info
+            if (!Context.User.Identity.IsAuthenticated)
+            {
+                lblProfile.Text = "Please log in to view saved preferences.";
+                return;
+            }
             HttpCookie cookie = CookieHelper.GetProfile(Request);
 
-            if (cookie != null)
+            // Compares username in cookie to the currently loggined in user, only shows info if both match
+            if (cookie != null && string.Equals(cookie["Username"], Context.User.Identity.Name, StringComparison.OrdinalIgnoreCase))
             {
                 lblProfile.Text = "Username: " + Server.HtmlEncode(cookie["Username"]) + "<br/>Favorite Genre: " + Server.HtmlEncode(cookie["Genre"]) + "<br/>Saved At: " + Server.HtmlEncode(cookie["SavedAt"]);
             }
             else
             {
-                lblProfile.Text = "No saved profile found."; //If no cookie with info is found display no profile found
+                lblProfile.Text = "No saved preferences for this account.";
             }
         }
     }
