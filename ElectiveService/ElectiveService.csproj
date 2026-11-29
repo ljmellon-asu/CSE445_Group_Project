@@ -305,6 +305,7 @@
     <Content Include="SitePages\LoginSignUpPage.aspx" />
     <Content Include="SitePages\memberPage.aspx" />
     <Content Include="SitePages\staffPage.aspx" />
+    <Content Include="Default.aspx" />
     <Content Include="tryItPages\cookieStemTryIt.aspx" />
     <Content Include="CaptchaImage.ashx" />
     <Content Include="tryItPages\enroll.aspx" />
@@ -341,6 +342,7 @@
     <Content Include="tryItPages\logTryIt.aspx" />
     <Content Include="SitePages\error.aspx" />
     <Content Include="tryItPages\Global_asax_tryit.aspx" />
+    <Content Include="App_Data\visit-count.json" />
     <None Include="Scripts\jquery-3.4.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.4.1.js" />
     <Content Include="Scripts\jquery-3.4.1.min.js" />

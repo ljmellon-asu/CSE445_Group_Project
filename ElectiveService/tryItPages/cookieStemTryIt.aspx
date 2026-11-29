@@ -18,7 +18,9 @@
  <p>To test the application, enter a username, choose a movie genre from the dropdown and click save profile, then read cookie, refresh the page and click read cookie again to ensure cookie profile is saved .</p>
 
         <!-- Nav link -->
-        <p><a href="<%= ResolveUrl("~/Default.aspx") %>">Back to the Default page</a></p>
+        
+<p><a href="<%= ResolveUrl("~/SitePages/Default.aspx") %>">Back to the Default page</a></p>
+
 
         <hr />
         <!-- User Control and Cookies -->

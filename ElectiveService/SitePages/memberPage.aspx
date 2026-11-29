@@ -20,7 +20,8 @@
                 The function of the member page is a movie logging service.
                 The service calls the OMDB API to get movie information and allows the user to log their favorite movies with a customizable rating system. 
                 The Director is found using a web downloading service and the top 10 stemmed words from the description are found using a stemming service.
-                Movies are stored in a per user json file and can be viewed in a list format. The user can also clear their log if they wish to do so.
+                Movies are stored in a per user json file and can be viewed in a list format. The user can also clear their log if they wish to do so. 
+                Users can also set their movie preference via a cookie and click read cookie to display their name, prefrence and date it was saved.
             <hr />
         </div>
 

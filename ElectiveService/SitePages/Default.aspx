@@ -140,8 +140,8 @@
                     <td>Kyle Kim</td>
                     <td>RESTful service (Top10Service.svc)</td>
                     <td class>
-                        <p>Returns the 10 most frequent stemmed content words of a web page.</p>
-                        <p>Input: String (url)</p>
+                        <p>Returns the 10 most frequent stemmed content words of a web page or from a string of pre-stemmed text</p>
+                        <p>Input: String (url) or String(text)</p>
                         <p>Output: String[] in JSON</p>
                     </td>
                     <td>WebClient, regex markup stripping, a stop word list and a simple suffix stemmer. Called with WebClient from kyleTryIt.aspx.</td>
@@ -173,18 +173,18 @@
                     <td>Sushant Vissa</td>
                     <td>Cookie module (CookieHelper.cs class)</td>
                     <td class>
-                        <p>A browser cookie to save the users inputted favorite movie genre, the time and date they stored it and their username. This information can be retrieved whenever the user returns to the application</p>
-                        <p>Inputs: String(username) + String(favoritegenre) Outputs: Saved username, favorite genre and data/time saved</p>
+                        <p>A browser cookie to save the authenticated username and a inputted favorite movie genre, the time and date they stored it  This information can be retrieved whenever the user returns to the application</p>
+                        <p>Inputs: String(favoritegenre) Outputs: username, favorite genre and data/time saved</p>
                     </td>
-                        <td>Uses CookieHelper.SaveProfile and CookieHelper.GetProfile Alongside System.Web.HttpCookie, Response.Cookies, Request.Cookies. Used in MoviePreferences.ascx</td>
+                        <td>Uses CookieHelper.SaveProfile and CookieHelper.GetProfile Alongside System.Web.HttpCookie, Response.Cookies, Request.Cookies. Used in Member page and Tryit Page</td>
                         <td><a href="<%= ResolveUrl("~/tryItPages/cookieStemTryIt.aspx#preferences") %>">TryIt</a></td>
                 </tr>
                 <tr>
                     <td>Sushant Vissa</td>
                     <td>MoviePreferences.ascx (user control)</td>
                     <td class>
-                        <p>An interface where users will enter a username, their favorite movie genre and save their selections and will also display when it was saved</p>
-                        <p>Inputs: String (username), String (selected genre) Outputs: Displays the saved username, genre, and date</p>
+                        <p>An interface where users will enter their favorite movie genre and save their selections and will also display when it was saved</p>
+                        <p>Inputs: String (selected genre) Outputs: Displays the  username, genre, and date</p>
                     </td>
                         <td>ASP.NET TextBox and DropDownList, Button, Label controls with C# code. btnSave_Click() allows for saving user information using cookies, and btnRead_Click() retrieves information. Used on cookieStemTryIt.aspx</td>
                         <td><a href="<%= ResolveUrl("~/tryItPages/cookieStemTryIt.aspx#preferences") %>">TryIt</a></td>
@@ -196,7 +196,7 @@
                         <p>This service will take a inputted text and converts infected or derived words into their root words</p>
                         <p>Input: string text Output: string</p>
                     </td>
-                        <td>C# string manipulation, stemming algorithm and WCF rest service</td>
+                        <td>C# string manipulation, stemming algorithm and WCF rest service, used in LoginService.cs to process movie descriptions</td>
                         <td><a href="<%= ResolveUrl("~/tryItPages/cookieStemTryIt.aspx#preferences") %>">TryIt</a></td>
                 </tr>
             </tbody>
