@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -42,6 +43,8 @@ namespace ElectiveService.UserControl
 
 
                 Application["UserId"] = unameTxt.Text;
+                Session["Role"] = loginAuth;
+                FormsAuthentication.SetAuthCookie(unameTxt.Text, false);
 
                 if (loginAuth == "Staff") {
                     Application["isStaff"] = "true";

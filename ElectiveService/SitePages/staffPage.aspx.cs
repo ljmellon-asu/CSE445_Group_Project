@@ -14,12 +14,17 @@ namespace ElectiveService.SitePages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-            lblCount.Text = Application["VisitorCount"].ToString();
-           
-            if (Application["isStaff"] == null || Application["isStaff"].ToString() != "true")
-            {
-                Response.Redirect("~/SitePages/Default.aspx");
-            }
+         
+    if (!User.Identity.IsAuthenticated || (string)Session["Role"] != "Staff")
+    {
+        Response.Redirect("~/SitePages/logInPage.aspx");
+        return;
+    }
+    // Display the visitor count
+    if (Application["VisitorCount"] != null)
+    {
+        lblCount.Text = Application["VisitorCount"].ToString();
+    }
         }
 
         protected void Button1_Click(object sender, EventArgs e)

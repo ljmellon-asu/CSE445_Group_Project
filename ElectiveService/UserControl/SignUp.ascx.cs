@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using System.Web.Security;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -34,6 +35,8 @@ namespace ElectiveService.UserControl
             if (signUpVal)
             {
                 Application["UserId"] = unameTxt.Text;
+                Session["Role"] = "Member";
+                FormsAuthentication.SetAuthCookie(unameTxt.Text, false);
                 Response.Redirect("~/SitePages/memberPage.aspx");
             }
 
