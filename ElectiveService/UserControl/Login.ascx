@@ -1,4 +1,5 @@
 ﻿<%@ Control Language="C#" AutoEventWireup="true" CodeBehind="Login.ascx.cs" Inherits="ElectiveService.UserControl.WebUserControl1" %>
+<%@ Register src="CaptchaControl.ascx" tagname="Captcha" tagprefix="uc2" %>
 <style type="text/css">
     .auto-style1 {
         width: 202px;
@@ -44,11 +45,13 @@
         <td>&nbsp;</td>
     </tr>
     <tr>
-        <td class="auto-style4"></td>
+        <td class="auto-style4">
+        <uc2:Captcha ID="Captcha1" runat="server" ValidateRequestMode="Enabled" />
+        </td>
         <td class="auto-style5">
             <asp:Button ID="loginButton" runat="server" Text="Login" ValidationGroup="loginVal" OnClick="loginButton_Click" />
         &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            <asp:Label ID="loginErrorLabel" runat="server" Text="Invalid Login. Please Try Again." Visible="False"></asp:Label>
+            <asp:Label ID="loginErrorLabel" runat="server" Text="Invalid Login. Please Try Again." Visible="False" ForeColor="Red"></asp:Label>
         </td>
         <td class="auto-style5">
         </td>

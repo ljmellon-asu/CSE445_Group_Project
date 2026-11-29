@@ -62,6 +62,25 @@ namespace ElectiveService
                 return true;
             }
         }
+        // removes a member from the Member.xml file
+        public static bool RemoveMember(string username)
+        {
+            lock (fileLock)
+            {
+                string memberPath = HttpContext.Current.Server.MapPath("~/App_Data/Member.xml");
+                XDocument memberDoc = XDocument.Load(memberPath);
+                foreach (XElement account in memberDoc.Root.Elements())
+                {
+                    if (string.Equals((string)account.Element("Username"), username, StringComparison.OrdinalIgnoreCase))
+                    {
+                        account.Remove();
+                        memberDoc.Save(memberPath);
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
 
         // Changes a member's PW if the old one is correct
         public static bool ChangePassword(string username, string oldPassword, string newPassword)

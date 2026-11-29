@@ -1,8 +1,11 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
+using System.Web.Routing;
+using System.IO;
 using System.Web.UI.WebControls;
 
 namespace ElectiveService.SitePages
@@ -11,12 +14,61 @@ namespace ElectiveService.SitePages
     {
         protected void Page_Load(object sender, EventArgs e)
         {
-
+            lblCount.Text = Application["VisitorCount"].ToString();
+           
+            if (Application["isStaff"] == null || Application["isStaff"].ToString() != "true")
+            {
+                Response.Redirect("~/SitePages/Default.aspx");
+            }
         }
 
         protected void Button1_Click(object sender, EventArgs e)
         {
             Response.Redirect("~/SitePages/Default.aspx");
+        }
+
+        protected void clearButton_Click(object sender, EventArgs e)
+        {
+
+        ;
+
+            Application.Lock();
+            
+            try
+            {
+                int newCount = 0;
+                string path = Server.MapPath("~/App_Data/visit-count.json");
+
+                var data = new VisitCountData { TotalVisits = newCount };
+                File.WriteAllText(path, JsonConvert.SerializeObject(data, Formatting.Indented));
+
+                Application["VisitorCount"] = newCount;
+            }
+            finally
+            {
+                Application.UnLock();
+            }
+            lblCount.Text = Application["VisitorCount"].ToString();
+        }
+
+        protected void remUserButton_Click(object sender, EventArgs e)
+        {
+            string username = remUnameTxt.Text;
+            bool result = AccountStore.RemoveMember(username);
+
+            if (result)
+            {
+                userDelTxt.Text = $"User '{username}' has been removed successfully.";
+                userDelTxt.ForeColor = System.Drawing.Color.Green;
+            }
+            else
+            {
+                userDelTxt.Text = $"User '{username}' could not be found or removed.";
+                userDelTxt.ForeColor = System.Drawing.Color.Red;
+            }
+
+            userDelTxt.Visible = true;
+
         }
     }
 }
